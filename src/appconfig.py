@@ -38,8 +38,11 @@ ESE_RAW_BASE = "https://ese.tjadataba.se/ESE/ESE/media/branch/master/"
 # Mirror of the same repository (same paths); used as a fallback, or first
 # when download.source = "taiko.ac".
 ESE_MIRROR_BASE = "https://git.taiko.ac/zdon/ESE/media/branch/master/"
+# Second mirror (a Gitea pull mirror of ESE, same paths).
+ESE_MIRROR2_BASE = "https://git2.taiko.ac/zdon/ESE/media/branch/master/"
 # download.source values shown in the settings: name -> host label.
-DOWNLOAD_SOURCES = {"auto": "auto", "ese": "ese.tjadataba.se", "taiko.ac": "git.taiko.ac"}
+DOWNLOAD_SOURCES = {"auto": "auto", "ese": "ese.tjadataba.se", "taiko.ac": "git.taiko.ac",
+                    "taiko.ac2": "git2.taiko.ac"}
 # Prebuilt databases, rebuilt by .github/workflows/pages-db.yml.
 DB_RELEASE_URL = "https://ganyizhong.github.io/ESEManager/"
 USER_AGENT = "ESEManager"

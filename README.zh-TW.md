@@ -23,8 +23,9 @@
 - 歌曲資料庫由 GitHub 每 6 小時從 ESE 自動重建；按「更新資料庫」即下載最新版，
   啟動時有新版也會詢問
 - 下載會驗證（TLS、檔案大小、譜面的 git blob 雜湊），並先寫到 `.part` 檔，中斷也不會留下壞檔
-- **鏡像站**：設定裡可選下載來源（ESE 官方或 [git.taiko.ac](https://git.taiko.ac/zdon/ESE) 鏡像），
-  選的來源連不上、找不到檔案或內容不符時，會自動改用另一個
+- **三個來源同時下載**：ESE 官方、[git.taiko.ac](https://git.taiko.ac/zdon/ESE) 與
+  [git2.taiko.ac](https://git2.taiko.ac/zdon/ESE) 兩個鏡像。「自動」會依實測速度把並行下載分給三個來源
+  （ESE 最多 3 條連線）；某個來源連不上、找不到檔案或內容不符時會自動略過
 - 淺色／深色主題，介面語言自動偵測（English／繁體中文／日本語）
 - 一鍵下載 [ESE-Version-Sorting](https://ese.tjadataba.se/Yonokid/ESE-Version-Sorting)（YataiDON 版本分類資料夾）
   到下載目錄：**檔案 → 下載版本分類**
@@ -187,4 +188,5 @@ packaging/   PyInstaller spec
 
 譜面來自 ESE 專案：<https://ese.tjadataba.se/ESE/ESE>
 （舊主機 `git.vanillaaaa.org` 已停用、無法訪問。）
-鏡像：<https://git.taiko.ac/zdon/ESE>（路徑相同，可能比官方晚一點同步；下載仍以資料庫記錄的雜湊驗證）
+鏡像：<https://git.taiko.ac/zdon/ESE>、<https://git2.taiko.ac/zdon/ESE>（路徑相同，可能比官方晚一點同步；
+下載仍以資料庫記錄的雜湊驗證）

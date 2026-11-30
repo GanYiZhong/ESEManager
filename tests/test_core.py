@@ -112,11 +112,16 @@ def test_downloader_runs_without_qt(db, tmp_path, http_dir):
 def test_source_bases_order(monkeypatch):
     monkeypatch.setattr(core, "ESE_RAW_BASE", "https://ese/")
     monkeypatch.setattr(core, "ESE_MIRROR_BASE", "https://mirror/")
-    assert core.source_bases("ese") == ["https://ese/", "https://mirror/"]
-    assert core.source_bases("taiko.ac") == ["https://mirror/", "https://ese/"]
+    monkeypatch.setattr(core, "ESE_MIRROR2_BASE", "https://mirror2/")
+    assert core.source_bases("ese") == ["https://ese/", "https://mirror/", "https://mirror2/"]
+    assert core.source_bases("taiko.ac") == ["https://mirror/", "https://ese/",
+                                             "https://mirror2/"]
+    assert core.source_bases("taiko.ac2") == ["https://mirror2/", "https://ese/",
+                                              "https://mirror/"]
     assert core.source_bases("https://my.site/x") == ["https://my.site/x/", "https://ese/",
-                                                      "https://mirror/"]
-    assert core.source_bases("nonsense") == ["https://ese/", "https://mirror/"]
+                                                      "https://mirror/", "https://mirror2/"]
+    assert core.source_bases("nonsense") == ["https://ese/", "https://mirror/",
+                                             "https://mirror2/"]
     core.set_download_source("taiko.ac")
     assert core.source_bases()[0] == "https://mirror/"
 

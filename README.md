@@ -26,9 +26,10 @@ from the **ESE (Every Song Ever)** project.
   latest one, and the app offers it on startup when a newer one exists
 - Downloads are verified (TLS, size and git blob hash for charts) and written to a `.part` file
   first, so an interrupted download never leaves a broken file behind
-- **Mirror**: choose the download source in Settings (ESE official or the
-  [git.taiko.ac](https://git.taiko.ac/zdon/ESE) mirror); when it is down, lacks a file or serves
-  outdated content, the other one is used automatically
+- **Three download sources at once**: ESE official plus the
+  [git.taiko.ac](https://git.taiko.ac/zdon/ESE) and [git2.taiko.ac](https://git2.taiko.ac/zdon/ESE)
+  mirrors. "Auto" spreads parallel downloads over all three by measured speed (ESE gets at most 3
+  connections); a source that is down, lacks a file or serves outdated content is skipped
 - Light / dark theme and UI language auto-detect (English / 繁體中文 / 日本語)
 - One-click download of [ESE-Version-Sorting](https://ese.tjadataba.se/Yonokid/ESE-Version-Sorting)
   (YataiDON version folders) into the download folder: **File → Download version sorting**
@@ -204,6 +205,6 @@ packaging/   PyInstaller spec
 ## Data source
 
 Charts come from the ESE project: <https://ese.tjadataba.se/ESE/ESE>
-Mirror: <https://git.taiko.ac/zdon/ESE> (same paths, may sync a little later; downloads are still
-checked against the hashes in the database)
+Mirrors: <https://git.taiko.ac/zdon/ESE> and <https://git2.taiko.ac/zdon/ESE> (same paths, may sync
+a little later; downloads are still checked against the hashes in the database)
 (The former host `git.vanillaaaa.org` is no longer available.)

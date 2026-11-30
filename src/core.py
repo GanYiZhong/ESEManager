@@ -66,7 +66,7 @@ requests = LazyModule("requests")
 from i18n import CATEGORY_NAMES
 from appconfig import (APP_DIR, DB_PATH, LOCAL_DB_PATH, VERSION_FILE, NEW_SONGS_FILE,
                        FAVOURITES_FILE, ESE_RAW_BASE,
-                       ESE_MIRROR_BASE,
+                       ESE_MIRROR_BASE, ESE_MIRROR2_BASE,
                        DB_RELEASE_URL, USER_AGENT, SQLITE_MAGIC, live_url, safe_join,
                        UnsafePathError, LATEST_RELEASE_API, RELEASE_TAG_API, is_newer,
                        APP_VERSION, parse_version,
@@ -2013,12 +2013,14 @@ def source_bases(pref=None):
     """Base URLs to try for a song file, preferred first; the other known
     hosts follow as fallbacks (they serve the same repository paths)."""
     pref = (pref or _download_source).strip()
-    known = {"ese": ESE_RAW_BASE, "taiko.ac": ESE_MIRROR_BASE}
+    known = {"ese": ESE_RAW_BASE, "taiko.ac": ESE_MIRROR_BASE,
+             "taiko.ac2": ESE_MIRROR2_BASE}
     first = known.get(pref)
     if first is None and pref.lower().startswith(("http://", "https://")):
         first = pref if pref.endswith("/") else pref + "/"
     first = first or ESE_RAW_BASE        # also "auto": ese first until measured
-    return [first] + [b for b in (ESE_RAW_BASE, ESE_MIRROR_BASE) if b != first]
+    hosts = (ESE_RAW_BASE, ESE_MIRROR_BASE, ESE_MIRROR2_BASE)
+    return [first] + [b for i, b in enumerate(hosts) if b != first and b not in hosts[:i]]
 
 
 RANK_FILE = "host_rank.json"
@@ -2130,6 +2132,19 @@ class HostRouter:
             free = [b for b in ranked
                     if self._st[b]["active"] < self.limits.get(b, 1 << 30)]
             pool = free or ranked[:1]
+            if not self.prefer and len(pool) > 1 and not tried:
+                # Spread connections over every free host in proportion to its
+                # score: the next one goes where (active + 1) / score is lowest,
+                # so a host twice as fast carries about twice the connections.
+                # Unmeasured hosts (infinite score) are tried first, evenly
+                # among themselves, so the first burst is not all one host.
+                def load(b):
+                    sc = self._score(b)
+                    if sc == float("inf"):
+                        return -1.0 / (self._st[b]["active"] + 1)
+                    return (self._st[b]["active"] + 1) / sc if sc > 0 else float("inf")
+                order = {b: i for i, b in enumerate(pool)}
+                pool = sorted(pool, key=lambda b: (b in prior, load(b), order[b]))
             choice = pool[0]
             if not tried and not self.prefer:
                 self._n += 1

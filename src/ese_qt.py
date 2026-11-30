@@ -1164,6 +1164,7 @@ class MainWindow(QMainWindow):
         self.source_combo.addItem(self.tr("src_auto"), "auto")
         self.source_combo.addItem(self.tr("src_ese"), "ese")
         self.source_combo.addItem(self.tr("src_mirror"), "taiko.ac")
+        self.source_combo.addItem(self.tr("src_mirror2"), "taiko.ac2")
         src = self.config.get("download", {}).get("source", "auto")
         if isinstance(src, str) and src.lower().startswith(("http://", "https://")):
             self.source_combo.addItem(self.tr("src_custom", u=src), src)

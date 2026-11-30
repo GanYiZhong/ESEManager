@@ -192,3 +192,34 @@ def test_preferred_host_yields_when_it_keeps_failing():
         h = r.pick(f"f{i}")
         r.report(h, f"f{i}", False if h == "a/" else True, 100, 0.1)
     assert r._ranked()[0] == "b/"
+
+
+def test_auto_spreads_over_three_hosts_by_speed(servers, tmp_path, monkeypatch):
+    """Auto mode with three hosts: every host serves files at the same time, the
+    fast mirror carries more than the slow one, and ESE stays capped."""
+    ese = servers(0.02)
+    fast = servers(0.005)
+    slow = servers(0.04)
+    monkeypatch.setattr(core, "ESE_RAW_BASE", ese["base"])
+    job, res, _ = run(tmp_path, [ese["base"], fast["base"], slow["base"]], 60, workers=12)
+    assert res == (60, 0, 0, 60)
+    assert ese["hits"] and fast["hits"] and slow["hits"]
+    assert ese["peak"] <= core.ESE_MAX_CONN
+    assert fast["peak"] >= 2 and slow["peak"] >= 2          # really concurrent
+    assert len(fast["hits"]) > len(slow["hits"])
+
+
+def test_pick_spreads_connections_in_proportion_to_speed():
+    r = core.HostRouter(["a/", "b/"])
+    for h, spd in (("a/", 2000.0), ("b/", 1000.0)):       # a is twice as fast
+        st = r._st[h]
+        st["b"], st["t"], st["n"] = spd, 1.0, 1
+    picks = [r.pick(f"f{i}") for i in range(9)]           # nothing finishes
+    assert picks.count("a/") == 6 and picks.count("b/") == 3
+
+
+def test_first_burst_spreads_over_unmeasured_hosts():
+    r = core.HostRouter(["ese/", "m1/", "m2/"], limits={"ese/": 3})
+    picks = [r.pick(f"f{i}") for i in range(15)]       # nothing measured or finished
+    assert picks.count("ese/") == 3
+    assert picks.count("m1/") == 6 and picks.count("m2/") == 6

@@ -21,6 +21,7 @@ LINKS = (
     ("Releases", RELEASES_URL),
     ("ESE", "https://ese.tjadataba.se/ESE/ESE"),
     ("git.taiko.ac", "https://git.taiko.ac/zdon/ESE"),
+    ("git2.taiko.ac", "https://git2.taiko.ac/zdon/ESE"),
 )
 LOG_NAME = "ESEManager.log"
 NOTES_MAX_HEIGHT = 360

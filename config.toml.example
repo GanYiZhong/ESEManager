@@ -7,9 +7,10 @@ directory = "Downloads"
 # Parallel downloads (1-16). ESE gets at most 3 connections; the rest use the mirror.
 workers = 3
 
-# Where song files come from: "ese" (ese.tjadataba.se), "taiko.ac" (git.taiko.ac mirror)
-# or a base URL ending in /media/branch/master/. The other host is used when it fails.
-source = "ese"
+# Where song files come from: "auto" (all three at once, by speed), "ese" (ese.tjadataba.se),
+# "taiko.ac" (git.taiko.ac mirror), "taiko.ac2" (git2.taiko.ac mirror) or a base URL ending in
+# /media/branch/master/. A chosen source is used first; the others take over when it fails.
+source = "auto"
 
 [display]
 # Kept for compatibility (not used by the current GUI)

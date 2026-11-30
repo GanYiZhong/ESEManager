@@ -674,7 +674,7 @@ def cmd_self_update(args, tr):
 def build_parser():
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--dir", help="download folder (default: config.toml or ./Downloads)")
-    common.add_argument("--source", help="download host: auto (fastest), ese, taiko.ac or a "
+    common.add_argument("--source", help="download host: auto (fastest), ese, taiko.ac, taiko.ac2 or a "
                         "base URL (default: config.toml or auto; the other host is the fallback)")
     common.add_argument("--workers", type=int, default=None,
                         help=f"parallel downloads, 1-{MAX_WORKERS} "

@@ -47,6 +47,7 @@ def _no_real_mirror(monkeypatch):
     (port 9 on localhost refuses at once)."""
     import core
     monkeypatch.setattr(core, "ESE_MIRROR_BASE", "http://127.0.0.1:9/mirror/")
+    monkeypatch.setattr(core, "ESE_MIRROR2_BASE", "http://127.0.0.1:9/mirror2/")
     monkeypatch.setattr(core, "_download_source", "ese")
 
 
